@@ -1,3 +1,7 @@
+<% if user_signed_in? %>
+  <%= link_to "My Events", current_user %>
+<% end %>
+
 <h1>All Events</h1>
 <% @events.each do |event| %>
   <div>
