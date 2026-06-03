@@ -1,6 +1,6 @@
 Rails.application.routes.draw do
   devise_for :users
-  resouces :events, only: [:index]
+  resources :events, only: [:index]
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
