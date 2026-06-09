@@ -11,14 +11,14 @@
 
 <h2>Attended Events</h2>
 <h3>Upcoming</h3>
-<% current_user.attended_events.where("datetime > ?", DateTime.current).order(datetime: :asc).each do |event| %>
+<% current_user.attended_events.upcoming.order(datetime: :asc).each do |event| %>
   <div>
     <%= event.datetime %>: <%= link_to event.name, event %> @ <%= event.location %>
   </div>
 <% end %>
 
-<h3>Previous</h3>
-<% current_user.attended_events.where("datetime < ?", DateTime.current).order(datetime: :asc).each do |event| %>
+<h3>Past</h3>
+<% current_user.attended_events.past.order(datetime: :asc).each do |event| %>
   <div>
     <%= event.datetime %>: <%= link_to event.name, event %> @ <%= event.location %>
   </div>
