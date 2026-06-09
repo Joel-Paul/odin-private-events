@@ -2,6 +2,7 @@
 <% if user_signed_in? %>
   <%= link_to "My Events", current_user %>
 <% end %>
+
 <h1><%= @event.name %></h1>
 <p>Date: <%= @event.datetime %></p>
 <p>Location: <%= @event.location %></p>
@@ -13,4 +14,11 @@
   <% else %>
     <%= button_to "Join Event", attendances_url, params: {event_id: @event.id} %>
   <% end %>
+<% end %>
+
+<h2>Attendees</h2>
+<% @event.attendees.each do |attendee| %>
+  <div>
+    <%= attendee.email %>
+  </div>
 <% end %>
