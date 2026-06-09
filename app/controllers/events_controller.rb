@@ -16,7 +16,7 @@ class EventsController < ApplicationController
     if @event.save
       redirect_to @event
     else
-      render :new, status: unprocessible_entity
+      render :new, status: :unprocessable_entity
     end
   end
 
