@@ -3,7 +3,15 @@
 <% end %>
 
 <h1>All Events</h1>
-<% @events.each do |event| %>
+<h3>Upcoming</h3>
+<% @events.where("datetime > ?", DateTime.current).order(datetime: :asc).each do |event| %>
+  <div>
+    <%= event.datetime %>: <%= link_to event.name, event %> @ <%= event.location %>
+  </div>
+<% end %>
+
+<h3>Previous</h3>
+<% @events.where("datetime < ?", DateTime.current).order(datetime: :asc).each do |event| %>
   <div>
     <%= event.datetime %>: <%= link_to event.name, event %> @ <%= event.location %>
   </div>
