@@ -6,3 +6,11 @@
 <p>Date: <%= @event.datetime %></p>
 <p>Location: <%= @event.location %></p>
 <p>Creator: <%= @event.creator.email %></p>
+
+<% if user_signed_in? and @event.creator != current_user %>
+  <% if @event.attendances.where(attendee: current_user).any? %>
+    <%= button_to "Leave Event", @event.attendances.find_by(attendee: current_user), method: :delete %>
+  <% else %>
+    <%= button_to "Join Event", attendances_url, params: {event_id: @event.id} %>
+  <% end %>
+<% end %>
