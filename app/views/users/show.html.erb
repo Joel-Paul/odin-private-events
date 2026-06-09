@@ -1,7 +1,16 @@
 <%= link_to "All Events", events_path %>
 <%= link_to "New Event", new_event_path %>
 <h1>My Profile</h1>
+
+<h2>Created Events</h2>
 <% current_user.created_events.each do |event| %>
+  <div>
+    <%= event.datetime %>: <%= link_to event.name, event %> @ <%= event.location %>
+  </div>
+<% end %>
+
+<h2>Attended Events</h2>
+<% current_user.attended_events.each do |event| %>
   <div>
     <%= event.datetime %>: <%= link_to event.name, event %> @ <%= event.location %>
   </div>
