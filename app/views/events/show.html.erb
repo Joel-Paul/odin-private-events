@@ -1,6 +1,6 @@
 <%= link_to "All Events", events_path %>
 <% if user_signed_in? %>
-  <%= link_to "My Events", current_user %>
+  <%= link_to "My Profile", current_user %>
 <% end %>
 
 <h1><%= @event.name %></h1>
