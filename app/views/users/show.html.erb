@@ -3,7 +3,7 @@
 <h1>My Profile</h1>
 <p><%= current_user.email %></p>
 <h2>Created Events</h2>
-<% current_user.created_events.order(datetime: :asc).each do |event| %>
+<% current_user.created_events.each do |event| %>
   <div>
     <%= event.datetime %>: <%= link_to event.name, event %> @ <%= event.location %>
   </div>
@@ -11,14 +11,14 @@
 
 <h2>Attended Events</h2>
 <h3>Upcoming</h3>
-<% current_user.attended_events.upcoming.order(datetime: :asc).each do |event| %>
+<% current_user.attended_events.upcoming.each do |event| %>
   <div>
     <%= event.datetime %>: <%= link_to event.name, event %> @ <%= event.location %>
   </div>
 <% end %>
 
 <h3>Past</h3>
-<% current_user.attended_events.past.order(datetime: :asc).each do |event| %>
+<% current_user.attended_events.past.each do |event| %>
   <div>
     <%= event.datetime %>: <%= link_to event.name, event %> @ <%= event.location %>
   </div>
