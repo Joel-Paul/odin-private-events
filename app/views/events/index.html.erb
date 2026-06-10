@@ -3,15 +3,16 @@
 <% end %>
 
 <h1>All Events</h1>
+<% events = user_signed_in? ? @events.visible_by(current_user) : @events.visible  %>
 <h3>Upcoming</h3>
-<% @events.upcoming.each do |event| %>
+<% events.upcoming.each do |event| %>
   <div>
     <%= event.datetime %>: <%= link_to event.name, event %> @ <%= event.location %>
   </div>
 <% end %>
 
 <h3>Past</h3>
-<% @events.past.each do |event| %>
+<% events.past.each do |event| %>
   <div>
     <%= event.datetime %>: <%= link_to event.name, event %> @ <%= event.location %>
   </div>

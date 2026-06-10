@@ -23,6 +23,6 @@ class EventsController < ApplicationController
   private
 
   def event_params
-    params.expect(event: [ :name, :datetime, :location ])
+    params.expect(event: [ :name, :datetime, :location, :hidden ])
   end
 end
