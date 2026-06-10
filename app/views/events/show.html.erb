@@ -17,6 +17,20 @@
   <% end %>
 <% end %>
 
+<% if @event.creator == current_user %>
+  <%= form_with url: attendances_url do |f| %>
+    <%= f.hidden_field :event_id, value: @event.id %>
+    <div class="field">
+      <p><%= f.label :email, "Invite user:" %></p>
+      <p><%= f.text_field :email, placeholder: "user@example.com" %></p>
+    </div>
+
+    <div class="actions">
+      <%= f.submit "Invite" %>
+    </div>
+  <% end %>
+<% end %>
+
 <h2>Attendees</h2>
 <% @event.attendees.each do |attendee| %>
   <div>
