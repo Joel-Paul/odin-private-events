@@ -1,6 +1,6 @@
 Rails.application.routes.draw do
   devise_for :users
-  resources :events, only: [:index, :show, :new, :create]
+  resources :events, only: [:index, :show, :new, :create, :edit, :update, :destroy]
   resources :users, only: [:show]
   resources :attendances, only: [:create, :destroy]
 

@@ -18,6 +18,9 @@
 <% end %>
 
 <% if @event.creator == current_user %>
+  <%= link_to "Edit", edit_event_path(@event) %>
+  <%= button_to "Delete", @event, method: :delete, data: { turbo_confirm: "Are you sure?" } %>
+
   <%= form_with url: attendances_url do |f| %>
     <%= f.hidden_field :event_id, value: @event.id %>
     <div class="field">

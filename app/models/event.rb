@@ -1,7 +1,7 @@
 class Event < ApplicationRecord
   belongs_to :creator, class_name: "User"
 
-  has_many :attendances, foreign_key: "attended_event_id", inverse_of: "attended_event"
+  has_many :attendances, foreign_key: "attended_event_id", inverse_of: "attended_event", dependent: :destroy
   has_many :attendees, through: :attendances, foreign_key: "attendee_id"
   
   default_scope { order(datetime: :asc) }
